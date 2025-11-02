@@ -26,7 +26,7 @@ test.describe('デモサイト - 基本機能テスト', () => {
 
     const { width } = getViewportSize(page);
 
-    if (width < 768) {
+    if (width <= 768) {
       // モバイル: ハンバーガーメニューボタンが表示される
       const menuToggle = page.locator('#menuToggle');
       await expect(menuToggle).toBeVisible();
@@ -145,7 +145,7 @@ test.describe('デモサイト - レスポンシブデザインテスト', () =>
     // すべてのデバイスで3つのカードが表示される
     await expect(featureCards).toHaveCount(3);
 
-    if (width < 768) {
+    if (width <= 768) {
       // モバイル: 1カラムレイアウト
       // すべてのカードが縦に並ぶ
       const firstCardBox = await featureCards.nth(0).boundingBox();

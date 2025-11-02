@@ -33,14 +33,22 @@ Dockerを使えば、ローカル環境にNode.jsやPlaywrightをインストー
 # デモサイトを起動
 docker-compose up -d demo-site
 
-# ブラウザで http://localhost:5173 を開く
+# ブラウザで http://localhost:5175 を開く
 
 # テストを実行
 docker-compose run --rm playwright-test
 
-# テストレポートを表示
+# テストレポートをブラウザで表示
 docker-compose --profile test up playwright-report
-# ブラウザで http://localhost:9323 を開く
+# ブラウザで http://localhost:9325 を開く
+```
+
+**注**: このリポジトリには既にテスト実行済みのレポート(`playwright-report/`)とスナップショット(`tests/*-snapshots/`)が含まれています。テストを実行しなくても、レポートサーバーを起動するだけで結果を確認できます。
+
+```bash
+# テスト実行済みレポートを表示（テスト実行不要）
+docker-compose --profile test up playwright-report
+# ブラウザで http://localhost:9325 を開く
 ```
 
 ### 方法2: ローカル環境
@@ -51,13 +59,16 @@ npm install
 
 # 2. 開発サーバーの起動
 npm run dev
-# ブラウザで http://localhost:5173 を開く
+# ブラウザで http://localhost:5175 を開く
 
 # 3. テストの実行
 npm test                # 全テスト実行
 npm run test:headed     # ブラウザ表示
 npm run test:ui         # UIモード
-npm run test:report     # レポート表示
+npm run test:report     # レポート表示（http://localhost:9323 で開く）
+```
+
+**注**: このリポジトリには既にテスト実行済みのレポートが含まれています。テストを実行しなくても、`npm run test:report`でレポートを確認できます。
 ```
 
 ## 📁 プロジェクト構成

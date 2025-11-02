@@ -12,14 +12,14 @@ export default defineConfig({
   // デモサイト固有の設定
   use: {
     ...baseConfig.use,
-    // Docker環境ではdemo-site:5173、ローカルではlocalhost:5173
-    baseURL: process.env.CI ? 'http://demo-site:5173' : 'http://localhost:5173',
+    // Docker環境ではdemo-site:5175、ローカルではlocalhost:5175
+    baseURL: process.env.CI ? 'http://demo-site:5175' : 'http://localhost:5175',
   },
 
   // 開発サーバー設定
   webServer: process.env.CI ? undefined : {
     command: 'npm run dev',
-    url: 'http://localhost:5173',
+    url: 'http://localhost:5175',
     reuseExistingServer: true,
   },
 });

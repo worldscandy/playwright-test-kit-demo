@@ -5,11 +5,11 @@ services:
     container_name: playwright-demo-site
     working_dir: /app
     ports:
-      - "5173:5173"
+      - "5175:5175"
     volumes:
       - .:/app
       - /app/node_modules
-    command: npx http-server . -p 5173 -c-1
+    command: npx http-server . -p 5175 -c-1
     networks:
       - playwright-network
 
@@ -38,7 +38,7 @@ services:
       dockerfile: playwright-test-kit/docker/Dockerfile
     container_name: playwright-report
     ports:
-      - "9323:9323"
+      - "9325:9323"
     volumes:
       - .:/app
       - /app/node_modules

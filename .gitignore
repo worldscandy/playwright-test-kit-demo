@@ -2,10 +2,11 @@
 node_modules/
 package-lock.json
 
-# Test results
+# Test results (temporary - generated on each run)
 test-results/
-playwright-report/
-*-snapshots/
+
+# Note: playwright-report/ and *-snapshots/ are committed as demo artifacts
+# Users can see the test results without running tests themselves
 
 # IDE
 .vscode/

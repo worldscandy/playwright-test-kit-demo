@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "description": "Demo website for playwright-test-kit with responsive design",
   "scripts": {
-    "dev": "npx http-server . -p 5173 -c-1",
+    "dev": "npx http-server . -p 5175 -c-1",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report --host 0.0.0.0"
   },
   "keywords": [
     "playwright",
