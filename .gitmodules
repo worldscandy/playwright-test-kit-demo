@@ -1,0 +1,3 @@
+[submodule "playwright-test-kit"]
+	path = playwright-test-kit
+	url = https://github.com/worldscandy/playwright-test-kit.git

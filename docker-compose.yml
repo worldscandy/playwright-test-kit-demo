@@ -1,0 +1,55 @@
+services:
+  # デモサイト開発サーバー
+  demo-site:
+    image: node:20-alpine
+    container_name: playwright-demo-site
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npx http-server . -p 5173 -c-1
+    networks:
+      - playwright-network
+
+  # Playwrightテスト実行
+  playwright-test:
+    build:
+      context: .
+      dockerfile: playwright-test-kit/docker/Dockerfile
+    container_name: playwright-test
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - CI=true
+    depends_on:
+      - demo-site
+    networks:
+      - playwright-network
+    profiles:
+      - test
+
+  # テストレポート表示
+  playwright-report:
+    build:
+      context: .
+      dockerfile: playwright-test-kit/docker/Dockerfile
+    container_name: playwright-report
+    ports:
+      - "9323:9323"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run test:report
+    depends_on:
+      - demo-site
+    networks:
+      - playwright-network
+    profiles:
+      - test
+
+networks:
+  playwright-network:
+    driver: bridge
